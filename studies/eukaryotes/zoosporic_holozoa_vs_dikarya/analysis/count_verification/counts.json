@@ -1,0 +1,62 @@
+{
+ "results": "results/zoosporic_holozoa_vs_dikarya",
+ "n_IN": 25,
+ "n_OUT": 7,
+ "gain": {
+  "n_columns": 32,
+  "min_same": 19,
+  "max_other": 0,
+  "recomputed": 6615,
+  "listed": 6615,
+  "only_recomputed": 0,
+  "only_listed": 0,
+  "distinct_patterns": 1523,
+  "per_source_proteome": {
+   "Sphaarct": 127,
+   "Tricadha": 303,
+   "Nemavect": 413,
+   "Amphquee": 383,
+   "Powehirt": 265,
+   "Caeneleg": 148,
+   "Geravari": 272,
+   "Batrsala": 281,
+   "Spizpunc": 302,
+   "Batrdend": 258,
+   "Mnemleid": 269,
+   "Capsowcz": 125,
+   "Drosmela": 210,
+   "Homosapi": 373,
+   "Cateangu": 240,
+   "Rhizrose": 290,
+   "Rhizglob": 292,
+   "Allomacr": 389,
+   "Syncmicr": 237,
+   "Syncendo": 205,
+   "Salprose": 237,
+   "Monobrev": 196,
+   "Pirofinn": 243,
+   "Polystew": 270,
+   "Chytconf": 287
+  },
+  "mmseqs_clusters_in_clusters_cluster.tsv": 2958
+ },
+ "loss": {
+  "n_columns": 32,
+  "min_same": 6,
+  "max_other": 0,
+  "recomputed": 332,
+  "listed": 332,
+  "only_recomputed": 0,
+  "only_listed": 0,
+  "distinct_patterns": 8,
+  "per_source_proteome": {
+   "Aspenidu": 56,
+   "Schipomb": 35,
+   "Coprcine": 58,
+   "Crypneof": 42,
+   "Sacccere": 45,
+   "Neurcras": 51,
+   "Mycomayd": 45
+  }
+ }
+}

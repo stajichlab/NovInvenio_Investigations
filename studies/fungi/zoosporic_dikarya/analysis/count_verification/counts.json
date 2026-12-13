@@ -1,0 +1,39 @@
+{
+ "results": "results/zoosporic_dikarya",
+ "n_IN": 4,
+ "n_OUT": 5,
+ "gain": {
+  "n_columns": 9,
+  "min_same": 3,
+  "max_other": 0,
+  "recomputed": 2927,
+  "listed": 2927,
+  "only_recomputed": 0,
+  "only_listed": 0,
+  "distinct_patterns": 5,
+  "per_source_proteome": {
+   "Spizpunc": 845,
+   "Cateangu": 611,
+   "Batrdend": 800,
+   "Syncendo": 671
+  },
+  "mmseqs_clusters_in_clusters_cluster.tsv": 2284
+ },
+ "loss": {
+  "n_columns": 9,
+  "min_same": 4,
+  "max_other": 0,
+  "recomputed": 1207,
+  "listed": 1207,
+  "only_recomputed": 0,
+  "only_listed": 0,
+  "distinct_patterns": 6,
+  "per_source_proteome": {
+   "Scer": 235,
+   "Spom": 187,
+   "Ccin": 194,
+   "Ncra": 261,
+   "Anid": 330
+  }
+ }
+}

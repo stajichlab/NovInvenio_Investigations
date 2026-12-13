@@ -1,0 +1,33 @@
+control	pfam_ids	desc_regex	OUT_universe	OUT_in_matrix	OUT_pass_outgroup_rule	candidates	near_miss_in1	near_miss_in2	n_Sacccere	n_Schipomb	n_Neurcras	n_Aspenidu	n_Mycomayd	n_Crypneof	n_Coprcine	n_Monobrev	n_Salprose	n_Capsowcz	n_Sphaarct	n_Amphquee	n_Tricadha	n_Nemavect	n_Mnemleid	n_Caeneleg	n_Drosmela	n_Homosapi	n_Batrdend	n_Batrsala	n_Spizpunc	n_Powehirt	n_Geravari	n_Syncendo	n_Syncmicr	n_Chytconf	n_Polystew	n_Rhizglob	n_Rhizrose	n_Cateangu	n_Allomacr	n_Pirofinn	candidate_ids	near_miss_in1_ids
+RZZ: ZW10	PF06248|PF20665|PF20666|PF22766		4	4	0	0	0	0	0	0	1	1	1	0	1	1	1	1	1	1	1	1	1	1	1	1	0	1	2	1	2	2	1	3	1	3	3	2	3	2		
+RZZ: Zwilch	PF09817		0	0	0	0	0	0	0	0	0	0	0	0	0	1	1	1	0	1	0	1	0	1	1	1	1	1	1	1	1	1	1	0	1	1	1	0	0	1		
+RZZ: ROD/KNTC1	PF24504|PF10493|PF24506		0	0	0	0	0	0	0	0	0	0	0	0	0	1	1	1	2	1	1	2	0	0	1	1	1	1	1	1	1	1	1	1	1	1	1	1	3	1		
+RZZ: Zwint	PF15556		0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0		
+Spindle checkpoint: MAD2 (HORMA)	PF02301		20	18	12	0	0	0	3	3	3	3	1	3	4	2	3	1	0	4	3	3	3	5	2	4	2	2	3	3	2	3	2	4	2	3	2	3	1	2		
+Spindle checkpoint: MAD3/BUB1/BUBR1	PF08311|PF08171|PF17014		10	10	10	0	0	0	2	2	1	1	1	1	2	2	1	1	1	0	0	2	0	1	2	2	1	1	2	0	2	1	1	1	1	0	1	0	0	3		
+Spindle checkpoint: MPS1 kinase (C-term)	PF30991		0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0		
+Ndc80 complex: Ndc80/Hec1	PF03801|PF24487		7	7	7	0	0	0	1	1	1	1	1	1	1	1	1	1	1	0	1	2	1	1	1	1	1	1	1	1	1	1	1	0	1	1	1	1	2	1		
+Ndc80 complex: Nuf2	PF03800|PF18595		7	7	6	0	0	0	1	1	1	1	1	1	1	1	1	1	1	2	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	0	1	1		
+Ndc80 complex: Spc24	PF08286		7	7	0	0	0	0	1	1	1	1	1	1	1	0	1	1	0	0	0	1	0	0	0	1	1	1	1	1	1	1	1	1	1	1	1	0	0	1		
+Ndc80 complex: Spc25	PF06703|PF29749|PF29997		10	8	1	0	0	0	2	2	1	1	2	1	1	1	0	1	2	2	0	1	1	1	1	1	1	1	1	1	1	1	0	1	1	0	1	2	2	2		
+Mis12 complex: Mis12	PF05859		7	7	5	0	0	0	1	1	1	1	1	1	1	0	1	1	1	0	0	1	0	0	0	1	1	1	1	1	1	1	1	1	1	1	1	0	2	1		
+Mis12 complex: Mis14/Nsl1	PF08641		6	5	0	0	0	0	1	1	1	1	1	0	1	0	0	1	0	0	0	0	0	0	0	1	1	1	1	0	1	2	1	0	0	0	1	0	0	1		
+Inner kinetochore: CENP-C/Mif2	PF11699|PF15620|PF15622|PF15624		7	7	6	0	0	0	1	1	1	1	1	1	1	1	1	1	0	0	1	0	0	0	0	1	1	1	1	0	1	1	0	1	1	1	1	1	2	1		
+Inner kinetochore: CENP-T	PF15511|PF16171		12	12	8	0	0	0	1	2	2	3	2	1	1	1	1	2	1	2	1	10	0	1	1	2	1	1	1	1	1	1	2	2	1	2	2	1	1	1		
+Inner kinetochore: CENP-H/I/K/L/M/N	PF05837|PF07778|PF11802|PF13092|PF11111|PF05238		18	12	0	0	0	0	1	5	5	4	3	0	0	0	5	6	1	0	0	6	0	0	0	6	0	0	4	0	0	0	0	0	0	0	1	0	0	0		
+DASH/Dam1: Dad1-4, Dam1, Duo1, Ask1, Spc19, Spc34, Hsk3	PF08649|PF08654|PF08656|PF08650|PF08653|PF08651|PF08655|PF08287|PF08657|PF08227		65	57	24	20	4	0	10	10	10	9	9	9	8	0	0	0	4	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	Aspenidu::tr|C8V7J7|C8V7J7_EMENI;Aspenidu::tr|C8VKD3|C8VKD3_EMENI;Aspenidu::tr|Q5BH37|Q5BH37_EMENI;Coprcine::tr|A8NEH9|A8NEH9_COPC7;Coprcine::tr|A8NX60|A8NX60_COPC7;Crypneof::tr|J9VIU7|J9VIU7_CRYN9;Crypneof::tr|J9VJS2|J9VJS2_CRYN9;Crypneof::tr|J9VQ54|J9VQ54_CRYN9;Mycomayd::tr|A0A0D1CG42|A0A0D1CG42_MYCMD;Mycomayd::tr|A0A0D1CPI0|A0A0D1CPI0_MYCMD;Mycomayd::tr|A0A0D1CUN2|A0A0D1CUN2_MYCMD;Mycomayd::tr|A0A0D1DRF6|A0A0D1DRF6_MYCMD;Mycomayd::tr|A0A0D1E553|A0A0D1E553_MYCMD;Neurcras::tr|Q1K549|Q1K549_NEUCR;Neurcras::tr|Q1K5F6|Q1K5F6_NEUCR;Neurcras::tr|Q7S3H5|Q7S3H5_NEUCR;Neurcras::tr|Q7S8K5|Q7S8K5_NEUCR;Sacccere::sp|P69851|DAD4_YEAST;Schipomb::sp|P62505|DAD3_SCHPO;Schipomb::sp|Q9P6S5|ASK1_SCHPO	Aspenidu::tr|C8VPB2|C8VPB2_EMENI;Crypneof::tr|J9VUM4|J9VUM4_CRYN9;Neurcras::tr|A7UWS0|A7UWS0_NEUCR;Schipomb::sp|Q50HP4|DAD4_SCHPO
+Ska complex: SKA1/SKA2	PF07160|PF16740		0	0	0	0	0	0	0	0	0	0	0	0	0	2	2	0	0	0	1	1	1	1	1	2	1	1	2	1	1	2	2	0	2	0	1	0	0	0		
+Shugoshin	PF07557|PF07558		8	4	0	0	0	0	1	2	1	1	1	1	1	0	0	0	0	1	0	0	0	1	1	1	1	1	1	0	0	1	0	0	1	0	0	0	0	1		
+Centriole: SAS-6	PF16531|PF22331|PF21503		0	0	0	0	0	0	0	0	0	0	0	0	0	1	1	0	0	1	0	0	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1		
+Centriole: SAS-4/CPAP	PF15460|PF28998		3	2	0	0	0	0	1	0	1	1	0	0	0	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0		
+Centrosome: Cep192/Cep152/Cep135	PF22060|PF30816|PF30381		0	0	0	0	0	0	0	0	0	0	0	0	0	1	1	0	0	2	2	4	1	0	1	3	0	1	1	1	1	1	1	1	1	1	1	1	0	1		
+Polo-box (PLK)	PF00659|PF18531|PF18544|PF22834		6	6	6	0	0	0	1	1	1	0	1	1	1	1	1	1	1	1	1	2	1	4	1	4	1	1	1	1	1	1	1	1	1	1	1	1	1	2		
+Cyclin N-terminal	PF00134		75	74	67	0	0	0	16	11	7	8	10	10	13	10	12	11	12	18	16	18	18	18	15	34	15	14	11	9	9	10	15	20	15	18	8	8	19	17		
+Cyclin C-terminal	PF02984		28	28	28	0	0	0	6	5	3	4	3	3	4	4	4	5	2	7	6	8	8	6	6	14	5	3	4	3	4	3	5	5	3	3	4	1	7	3		
+APC/C core: ANAPC1/2/3/4/5/8	PF12859|PF08672|PF12895|PF12896|PF12862|PF04049		44	43	30	0	0	0	6	6	7	7	5	6	7	6	7	7	5	8	5	7	8	2	10	9	6	6	9	7	7	6	6	5	7	3	5	2	6	7		
+APC/C: ANAPC10/11/15/16, Cdc26	PF03256|PF12861|PF15243|PF17256|PF10471		19	15	14	0	0	0	3	3	3	4	2	2	2	2	5	2	1	7	5	6	2	4	4	11	4	3	1	2	2	1	2	2	1	2	1	2	3	3		
+Cdc14 phosphatase (SIN/MEN)	PF08045		5	5	0	0	0	0	0	1	1	1	0	1	1	0	0	0	1	0	0	0	0	0	0	0	1	1	1	0	0	1	0	0	1	1	0	0	0	1		
+Septin	PF00735		43	43	36	0	0	0	7	7	6	6	4	5	8	4	5	5	3	12	4	10	5	2	5	13	6	6	9	9	10	4	4	14	6	8	8	5	15	7		
+CDK1/CDC2 kinase (description only)		cyclin-dependent kinase 1|cell division (control )?protein 2\b|\bCDC28\b|\bCDK1\b	4	4	4	0	0	0	1	2	0	1	0	0	0	0	0	0	0	0	0	0	0	5	2	12	0	1	0	0	0	0	1	0	0	0	1	0	0	0		
+Cdc20/Cdh1 (description only)		\bCDC20\b|\bFZR1\b|\bCDH1\b|fizzy	9	8	8	0	0	0	3	2	0	1	1	1	1	2	2	2	2	3	2	2	3	1	2	1	3	3	3	3	1	1	2	1	1	0	0	0	1	1		
+Aurora kinase (description only)		aurora kinase|\bIPL1\b|\bAURK	7	7	7	0	0	0	1	1	1	1	1	1	1	1	1	1	1	1	1	1	2	2	2	4	1	1	1	1	0	1	1	2	1	1	1	1	2	2		

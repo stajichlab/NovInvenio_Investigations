@@ -1,0 +1,26 @@
+generated: '2026-12-13T05:21:05Z'
+study: zoosporic_holozoa_vs_dikarya
+class: derived analysis output
+script:
+  path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/bin/verify_candidate_counts.py
+  sha256: 4f805fdf913fceb638a922f069f10bc9599825722d062cc661f8d61a4359fb04
+command: bin/verify_candidate_counts.py --results results/zoosporic_holozoa_vs_dikarya --species-csv studies/eukaryotes/zoosporic_holozoa_vs_dikarya/species.csv
+  --json-out counts.json (default 0.75 fractions)
+inputs:
+  species.csv:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/studies/eukaryotes/zoosporic_holozoa_vs_dikarya/species.csv
+    sha256: a4d74efc4cac6398ba8f32cf841c0ebb0cee386d7078ac8ae062673a1d681628
+  presence_matrix.uniprot.tsv:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/results/zoosporic_holozoa_vs_dikarya/presence_matrix.uniprot.tsv
+    sha256: 6bd584b4813efc8f6dfbb2fb49ec23a5bb4b92aec819b10a39604b2cc5280a3b
+  loss_presence_matrix.uniprot.tsv:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/results/zoosporic_holozoa_vs_dikarya/loss_presence_matrix.uniprot.tsv
+    sha256: 6f4c562e30cca03683e1372cadb95dbec8128a8a95820b184b099b2b40bc7e66
+  candidates.txt:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/results/zoosporic_holozoa_vs_dikarya/candidates.txt
+    sha256: f43e40c1a9a0c1df2969dc57a3098c3fe164dea0d8e55c94f4b3a68026167dcf
+  loss_candidates.txt:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/results/zoosporic_holozoa_vs_dikarya/loss_candidates.txt
+    sha256: 7838b37762e975b16b40e9b1740094ed18204bc733037b0a4b2c98ad9403764a
+note: Independent recount; the recomputed sets equal the pipeline lists (only_recomputed = only_listed
+  = 0). Thresholds were inferred for the small study from the match, not read from its run parameters.
