@@ -1,0 +1,19 @@
+# BUSCO version is: 5.8.0 
+# The lineage dataset is: eukaryota_odb10 (Creation date: 2020-09-10, number of genomes: 70, number of BUSCOs: 255)
+# Summarized benchmarking in BUSCO notation for file /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/studies/eukaryotes/zoosporic_holozoa_vs_dikarya/data_dir/pep/UP001212152_109894.pep.fa
+# BUSCO was run in mode: proteins
+
+	***** Results: *****
+
+	C:92.9%[S:91.0%,D:2.0%],F:3.5%,M:3.5%,n:255	   
+	237	Complete BUSCOs (C)			   
+	232	Complete and single-copy BUSCOs (S)	   
+	5	Complete and duplicated BUSCOs (D)	   
+	9	Fragmented BUSCOs (F)			   
+	9	Missing BUSCOs (M)			   
+	255	Total BUSCO groups searched		   
+
+Dependencies and versions:
+	hmmsearch: 3.4
+	python: sys.version_info(major=3, minor=10, micro=14, releaselevel='final', serial=0)
+	busco: 5.8.0

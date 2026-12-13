@@ -1,0 +1,62 @@
+generated: '2026-12-13T05:21:05Z'
+study: zoosporic_holozoa_vs_dikarya
+class: derived analysis output (tracked tables and figures)
+note: Derived analysis output. Inputs are pipeline results (nf_NovInvenio d03f5a2, diamond pairwise; gitignored
+  under results/) and UniProt reference proteome annotations (gitignored under annotations/). Nothing
+  here is raw downloaded data.
+scripts:
+  cell_cycle_events.py:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/studies/eukaryotes/zoosporic_holozoa_vs_dikarya/analysis/cell_cycle_events/cell_cycle_events.py
+    sha256: 51cc3c03389642fe65e550b67f071a02f6ef79f7ce7c8679b54d9d9d7c9e76db
+  run_cell_cycle_events.sh:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/studies/eukaryotes/zoosporic_holozoa_vs_dikarya/analysis/cell_cycle_events/run_cell_cycle_events.sh
+    sha256: 1b33ad27fb20f63caeacc2cd17110c2ee72e1f1202ffe96f27944c86cb82ceac
+  run_cell_cycle_events_v2.sh:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/studies/eukaryotes/zoosporic_holozoa_vs_dikarya/analysis/cell_cycle_events/run_cell_cycle_events_v2.sh
+    sha256: 76d45f1464e9fe449076d680cca792bab95364f84777849ecab3db70f45dba0b
+  run_controls.sh:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/studies/eukaryotes/zoosporic_holozoa_vs_dikarya/analysis/cell_cycle_events/run_controls.sh
+    sha256: 45c2421f0fad8ebfe8efd00e2b7cb25c5edf71973d690b46f43da17e0da50c21
+  cartoon_tree.py:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/studies/eukaryotes/zoosporic_holozoa_vs_dikarya/analysis/cell_cycle_events/cartoon_tree.py
+    sha256: bf12860704c06eb5ad2743ed9ecad1ef4f0fb8f90e6477a3f543d2498999d62c
+scripts_shared:
+  bin/collapsed_heatmap.py:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/bin/collapsed_heatmap.py
+    sha256: 14bb7504f353d0c255c23a5481de1e1dad5255f01e0f0f25b16897cc0b26edc7
+  bin/taxonomy_tree.py:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/bin/taxonomy_tree.py
+    sha256: 65d63cfa147417394b1ac729b81fb26411455d708d84547a3048202eac9a3938
+inputs:
+  species.csv:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/studies/eukaryotes/zoosporic_holozoa_vs_dikarya/species.csv
+    sha256: a4d74efc4cac6398ba8f32cf841c0ebb0cee386d7078ac8ae062673a1d681628
+  presence_matrix.uniprot.tsv:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/results/zoosporic_holozoa_vs_dikarya/presence_matrix.uniprot.tsv
+    sha256: 6bd584b4813efc8f6dfbb2fb49ec23a5bb4b92aec819b10a39604b2cc5280a3b
+  clusters_cluster.tsv:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/results/zoosporic_holozoa_vs_dikarya/clusters/clusters_cluster.tsv
+    sha256: 719cca2f5de81b550f5884dab4b6c3d3f2b099bc331856840b546d87456f6029
+outputs:
+  taxonomy_tree.nwk, taxonomy_tree.png:
+    derived_by: bin/taxonomy_tree.py species.csv; lineages fetched live from https://api.ncbi.nlm.nih.gov/datasets/v2/taxonomy/taxon/{ids}/dataset_report
+      on 2026-12-11 (no taxonomy release id recorded by the script)
+  cell_cycle_controls.tsv:
+    derived_by: hand-curated list of cell-cycle control Pfams; Pfam ids checked against /srv/projects/db/pfam/2026-01-27-Pfam38.2/Pfam-A.hmm.dat;
+      3 description-only rows are low confidence
+  outputs/gain3, gain1, gain3_nocapsph:
+    derived_by: 'cell_cycle_events.py (see run_cell_cycle_events*.sh for flags). Sankoff parsimony on
+      the NCBI taxonomy cladogram; mmseqs 0.3 identity / 0.8 coverage families; loss cost 1, gain cost
+      3 (gain1: 1); gain3_nocapsph: Capsaspora and Sphaeroforma as missing data, 20000 permutations'
+  outputs/controls_gain, controls_loss:
+    derived_by: studies/fungi/zoosporic_dikarya/analysis/enrichment/enrich_novelties_v2.py with --controls
+      cell_cycle_controls.tsv (see run_controls.sh). Only controls.tsv, tests.tsv, coverage.tsv and the
+      per-run PROVENANCE.yaml are tracked; the large enrichment_*.tsv.gz are not.
+  collapsed_heatmaps/:
+    derived_by: bin/collapsed_heatmap.py; dash_rows.tsv lists the 10 DASH Pfams (PF08649, PF08654, PF08656,
+      PF08650, PF08653, PF08651, PF08655, PF08287, PF08657, PF08227); controls_taxon uses cell_cycle_controls.tsv
+      with --collapse taxon
+  cartoon_tree*:
+    derived_by: cartoon_tree.py; topology drawn from general knowledge of the groups, not inferred from
+      data
+licenses: 'UniProt data: CC BY 4.0. Pfam: CC0 1.0. NCBI taxonomy: terms not re-verified here.'

@@ -1,0 +1,24 @@
+generated: '2026-12-13T05:21:05Z'
+study: zoosporic_holozoa_vs_dikarya
+class: derived analysis output
+script:
+  path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/studies/eukaryotes/zoosporic_holozoa_vs_dikarya/analysis/busco_check/run_busco.sh
+  sha256: 7e0f0c6a1d7e329a2f061e91e9c48092859a5e69e027475e349c811a5b7ff018
+command: 'sbatch run_busco.sh (SLURM job 32997434): BUSCO 5.8.0, -m proteins -l eukaryota_odb10 --offline,
+  one run per data_dir/pep/*.pep.fa'
+tool:
+  busco: 5.8.0
+  path: /opt/linux/rocky/8.x/x86_64/pkgs/busco/5.8.0
+lineage:
+  name: eukaryota_odb10
+  dir: /srv/projects/db/BUSCO/v10
+  file_versions_entry: eukaryota_odb10  2020-09-10  md5 01c475de80f458fc662595f7c52f2c7c
+inputs: the 32 proteomes in studies/eukaryotes/zoosporic_holozoa_vs_dikarya/data_dir/pep (gitignored;
+  UniProt reference proteomes listed in species.csv)
+species_csv:
+  path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/studies/eukaryotes/zoosporic_holozoa_vs_dikarya/species.csv
+  sha256: a4d74efc4cac6398ba8f32cf841c0ebb0cee386d7078ac8ae062673a1d681628
+tracked: busco_summary.tsv and outputs/*.short_summary.txt. The 32 full_table.tsv.gz files (16 MB) are
+  not tracked.
+note: 'These BUSCO values differ from the 63.1 recorded for Sphaeroforma in DRAFT_NOTES.md (this run:
+  60.8). The source of 63.1 is not documented.'

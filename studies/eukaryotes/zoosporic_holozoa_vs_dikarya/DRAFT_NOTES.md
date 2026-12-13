@@ -73,3 +73,11 @@ Open items:
 - The Velle 2024 quotes above are still unchecked against the PDF.
 - Annotation provenance (UniProt and Pfam release behind `annotations/*.tsv.gz`) is not recorded.
 - Per-species enrichment results were produced and not reviewed.
+
+## 2026-12-12 additions (analysis/cell_cycle_events, busco_check, count_verification)
+
+- Candidate counts were recounted from the presence matrices (`bin/verify_candidate_counts.py`). The recomputed sets equal the pipeline lists: gain 6,615 proteins, 1,523 patterns, 2,958 mmseqs clusters; loss 332 proteins, 8 patterns. Small study: gain 2,927 (5 patterns), loss 1,207 (6 patterns).
+- BUSCO (eukaryota_odb10, protein mode, 255 genes, `analysis/busco_check`): Sphaeroforma 60.8% complete (lowest of the 32). Capsaspora 93.7%. This run does not reproduce the 63.1 recorded above for Sphaeroforma; the source of 63.1 is not documented. Allomyces has 66.7% duplicated BUSCOs.
+- Capsaspora has the highest loss-event rates among the IN species but is 93.7% complete, so missing genes do not explain it. The reason was not tested. The "missing data" run for Capsaspora and Sphaeroforma is a sensitivity analysis only.
+- Loss direction: all five spindle and kinetochore GO terms trace to the 20 DASH/Dam1 candidate proteins, so they are one complex, not independent losses.
+- Co-loss pair test: 0 of 2,033 pairs reach FDR 0.05 (113 informative families, 20,000 permutations). The data give no evidence for gene-gene interaction from co-loss.

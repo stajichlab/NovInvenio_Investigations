@@ -1,0 +1,26 @@
+generated: '2026-12-13T05:21:05Z'
+study: zoosporic_dikarya
+class: derived analysis output
+script:
+  path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/bin/verify_candidate_counts.py
+  sha256: 4f805fdf913fceb638a922f069f10bc9599825722d062cc661f8d61a4359fb04
+command: bin/verify_candidate_counts.py --results results/zoosporic_dikarya --species-csv studies/fungi/zoosporic_dikarya/species.csv
+  --json-out counts.json (default 0.75 fractions)
+inputs:
+  species.csv:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/studies/fungi/zoosporic_dikarya/species.csv
+    sha256: 0d878d7a185e509e8ae864f95e79387f2b32bd2f65103aa93ada847badb56a1d
+  presence_matrix.uniprot.tsv:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/results/zoosporic_dikarya/presence_matrix.uniprot.tsv
+    sha256: ae1ea6caca1064231eb8e307865ddb2eb2078136b202ab6b35b5376c35a8b3df
+  loss_presence_matrix.uniprot.tsv:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/results/zoosporic_dikarya/loss_presence_matrix.uniprot.tsv
+    sha256: 8651cfddc37fd7a57db4c4f4beeeb000afe87573639a65c695b18d3cf589ae67
+  candidates.txt:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/results/zoosporic_dikarya/candidates.txt
+    sha256: f532ee5e5950033ee985274b9e4233fe997e756d4a8336a36bf96ab068ff27db
+  loss_candidates.txt:
+    path: /bigdata/stajichlab/jstajich/projects/NovInvenio_Investigations/results/zoosporic_dikarya/loss_candidates.txt
+    sha256: dde3febc3d057f73c320429367e0d3ab8db086327098e72a5a70df44728b3533
+note: Independent recount; the recomputed sets equal the pipeline lists (only_recomputed = only_listed
+  = 0). Thresholds were inferred for the small study from the match, not read from its run parameters.
