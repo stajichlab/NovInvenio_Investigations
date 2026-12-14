@@ -405,7 +405,8 @@ img.fig { max-width: 100%; height: auto; background: #fff; border: 1px solid var
 def render(study: str, direction: str, run: str, prov: dict, cov: list[dict], tests: list[dict],
            domains: list[dict], go: list[dict], controls: tuple[list[str], list[dict]] | None,
            fig_name: str | None, prov_name: str, src_rel: str,
-           related: tuple[tuple[str, str], ...] = ()) -> str:
+           related: tuple[tuple[str, str], ...] = (),
+           extra_caveats: tuple[str, ...] = ()) -> str:
     _, _, _, _, _, dir_text = DIRECTIONS[direction]
     # publish.yaml `related:` hrefs are relative to docs/<domain>/; this page is two levels below.
     related_line = ("" if not related else '<p class="note">Related: ' + " &middot; ".join(
@@ -450,6 +451,7 @@ def render(study: str, direction: str, run: str, prov: dict, cov: list[dict], te
             caveats.append("Low annotation: the candidate set has less than 50% annotation for "
                            + ", ".join(low) + ". Enrichment for these vocabularies has low power.")
         caveats.extend(vocabulary_gaps(cov))
+    caveats.extend(escape(c) for c in extra_caveats)
     pfam_rel = (prov.get("pfam_dat") or {}).get("path", "")
     go_ver = (prov.get("go_obo") or {}).get("data_version", "not recorded")
     ipr = prov.get("interpro_entries", "")
@@ -536,6 +538,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--allow-source-mismatch", action="store_true",
                     help="write the page even when run.json source_dir differs from the --results "
                          "of the enrichment command")
+    ap.add_argument("--extra-caveat", action="append", default=[], metavar="TEXT",
+                    help="add a plain-text line to the Caveats list (repeatable)")
     ap.add_argument("--repo-root", type=Path, default=REPO_ROOT, help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
     root = args.repo_root
@@ -605,7 +609,8 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError:
         src_rel = str(src)
     html = render(study_name, args.direction, run_dir.name, prov, cov, tests, domains, go, controls,
-                  fig_out, prov_name, src_rel, study_target.related if study_target else ())
+                  fig_out, prov_name, src_rel, study_target.related if study_target else (),
+                  tuple(args.extra_caveat))
     out = args.out or run_dir / page_name
     out.write_text(html, encoding="utf-8")
     print(f"wrote {out} ({len(html.encode()):,} bytes; sha256 "
