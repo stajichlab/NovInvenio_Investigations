@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zoosporic_holozoa_vs_dikarya cell-cycle gains and losses</title>
+<style>
+:root { color-scheme: light dark;
+  --bg: #f7f7f5; --fg: #1a1a1a; --muted: #666; --line: #d8d8d4; --card: #ffffff;
+  --link: #0b5cad; --warn-bg: #fff6e0; --warn-line: #e0b84c; --head: #efefeb; }
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #16181c; --fg: #e6e6e6; --muted: #a0a4ab; --line: #33373f; --card: #22252b;
+  --link: #7db4ff; --warn-bg: #2e2716; --warn-line: #8a6d1f; --head: #2a2e35; } }
+body { margin: 0; padding: 1.5rem 1rem 3rem; background: var(--bg); color: var(--fg);
+       font-family: system-ui, -apple-system, sans-serif; line-height: 1.45; }
+main { max-width: 1100px; margin: 0 auto; }
+a { color: var(--link); }
+h1 { font-size: 1.5rem; margin: 0.2rem 0; }
+h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+.crumbs, .note { font-size: 0.88rem; color: var(--muted); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 0.82rem; background: var(--card); }
+th, td { border: 1px solid var(--line); padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: var(--head); }
+td { font-variant-numeric: tabular-nums; }
+.caveats { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px;
+           padding: 0.6rem 1rem; margin: 1rem 0; font-size: 0.9rem; }
+.caveats ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+img.fig { max-width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+</style>
+</head>
+<body>
+<main>
+<div class="crumbs"><a href="../../../index.html">gallery</a> / <a href="../../index.html">domain</a> /
+<a href="../report.html">zoosporic_holozoa_vs_dikarya</a> / <a href="report.html">pairwise-diamond</a> / cell-cycle gains and losses</div>
+<h1>Cell-cycle gains and losses: zoosporic fungi and Holozoa (IN) vs Dikarya (OUT)</h1>
+<p>This page reports an analysis of the existing candidate lists. It adds no new pipeline run. The study has 25 IN
+species (11 Holozoa, 11 Chytridiomycota, 2 Blastocladiomycota, 1 Neocallimastigomycota) and 7 Dikarya OUT species.
+Gain candidates are present in at least 19 of 25 IN species and absent from all OUT species. Loss candidates are
+present in at least 6 of 7 Dikarya and absent from all 25 IN species.</p>
+<div class="caveats"><b>Caveats</b><ul>
+<li>Gain candidates are grouped into 2,958 mmseqs clusters (0.3 identity, 0.8 coverage). These are not orthogroups.</li>
+<li>Gain and loss events come from Sankoff parsimony on the NCBI-taxonomy cladogram. The tree has no branch lengths. The tree is a taxonomy, not a gene-based phylogeny.</li>
+<li>The data cannot separate a gain on the Dikarya stem from a gain in a wider fungal clade. No Mucoromycota or Zoopagomycota species are sampled.</li>
+<li>The five spindle and kinetochore GO terms of the loss direction come from the 20 DASH/Dam1 proteins. They count as one complex.</li>
+<li>BUSCO (eukaryota_odb10, 255 genes) measures completeness of the proteome files. It does not measure the quality of the candidate calls.</li>
+</ul></div>
+
+<h2>1. Candidate counts recomputed from the presence matrices</h2>
+<p>A script recounted the candidates from the presence matrices with the rules above. The result equals the pipeline lists in every case.
+The thresholds of the small study (gain at least 3 of 4 IN, loss at least 4 of 5 OUT) were inferred from this match. They were not read from the run parameters.</p>
+<div class="scroll"><table class=""><tr><th>Set</th><th>Recomputed proteins</th><th>Pipeline list</th><th>Same set</th><th>Distinct presence patterns</th></tr><tr><td>Large study, gain</td><td>6,615</td><td>6,615</td><td>yes</td><td>1523</td></tr><tr><td>Large study, loss</td><td>332</td><td>332</td><td>yes</td><td>8</td></tr><tr><td>Small study, gain</td><td>2,927</td><td>2,927</td><td>yes</td><td>5</td></tr><tr><td>Small study, loss</td><td>1,207</td><td>1,207</td><td>yes</td><td>6</td></tr></table></div>
+
+<h2>2. Proteome completeness (BUSCO)</h2>
+<p>BUSCO 5.8.0, protein mode, lineage eukaryota_odb10 (255 genes), sorted by complete %. Allomyces (Allomacr) has a high duplicated %. The cause was not checked.
+Capsaspora (Capsowcz) is 93.7% complete, so missing genes do not explain its high loss rate. The reason for that rate was not tested.</p>
+<div class="scroll"><table class=""><tr><th>Species</th><th>Group</th><th>Taxon group</th><th>Complete %</th><th>Single %</th><th>Duplicated %</th><th>Fragmented %</th><th>Missing %</th></tr><tr><td>Sphaarct</td><td>IN</td><td>Filasterea_Ichthyosporea</td><td>60.8</td><td>60.0</td><td>0.8</td><td>25.9</td><td>13.3</td></tr><tr><td>Monobrev</td><td>IN</td><td>Choanoflagellata</td><td>78.8</td><td>78.4</td><td>0.4</td><td>7.5</td><td>13.7</td></tr><tr><td>Rhizrose</td><td>IN</td><td>Zoosporic_Chytridiomycota</td><td>80.4</td><td>80.0</td><td>0.4</td><td>8.6</td><td>11.0</td></tr><tr><td>Cateangu</td><td>IN</td><td>Zoosporic_Blastocladiomycota</td><td>81.2</td><td>76.1</td><td>5.1</td><td>10.2</td><td>8.6</td></tr><tr><td>Salprose</td><td>IN</td><td>Choanoflagellata</td><td>82.7</td><td>82.4</td><td>0.4</td><td>7.5</td><td>9.8</td></tr><tr><td>Chytconf</td><td>IN</td><td>Zoosporic_Chytridiomycota</td><td>89.0</td><td>74.1</td><td>14.9</td><td>4.7</td><td>6.3</td></tr><tr><td>Pirofinn</td><td>IN</td><td>Zoosporic_Neocallimastigomycota</td><td>89.0</td><td>87.5</td><td>1.6</td><td>0.4</td><td>10.6</td></tr><tr><td>Rhizglob</td><td>IN</td><td>Zoosporic_Chytridiomycota</td><td>89.8</td><td>83.5</td><td>6.3</td><td>6.3</td><td>3.9</td></tr><tr><td>Syncendo</td><td>IN</td><td>Zoosporic_Chytridiomycota</td><td>90.6</td><td>90.2</td><td>0.4</td><td>2.0</td><td>7.5</td></tr><tr><td>Batrdend</td><td>IN</td><td>Zoosporic_Chytridiomycota</td><td>91.8</td><td>89.8</td><td>2.0</td><td>5.5</td><td>2.7</td></tr><tr><td>Allomacr</td><td>IN</td><td>Zoosporic_Blastocladiomycota</td><td>92.2</td><td>25.5</td><td>66.7</td><td>3.5</td><td>4.3</td></tr><tr><td>Tricadha</td><td>IN</td><td>Metazoa_early</td><td>92.5</td><td>91.8</td><td>0.8</td><td>5.1</td><td>2.4</td></tr><tr><td>Nemavect</td><td>IN</td><td>Metazoa_early</td><td>92.9</td><td>90.6</td><td>2.4</td><td>5.9</td><td>1.2</td></tr><tr><td>Geravari</td><td>IN</td><td>Zoosporic_Chytridiomycota</td><td>92.9</td><td>91.0</td><td>2.0</td><td>3.5</td><td>3.5</td></tr><tr><td>Coprcine</td><td>OUT</td><td>Dikarya_Basidiomycota</td><td>92.9</td><td>91.8</td><td>1.2</td><td>4.7</td><td>2.4</td></tr><tr><td>Mnemleid</td><td>IN</td><td>Metazoa_early</td><td>93.3</td><td>92.2</td><td>1.2</td><td>2.7</td><td>3.9</td></tr><tr><td>Syncmicr</td><td>IN</td><td>Zoosporic_Chytridiomycota</td><td>93.3</td><td>92.9</td><td>0.4</td><td>1.6</td><td>5.1</td></tr><tr><td>Capsowcz</td><td>IN</td><td>Filasterea_Ichthyosporea</td><td>93.7</td><td>92.5</td><td>1.2</td><td>2.4</td><td>3.9</td></tr><tr><td>Polystew</td><td>IN</td><td>Zoosporic_Chytridiomycota</td><td>93.7</td><td>92.5</td><td>1.2</td><td>2.4</td><td>3.9</td></tr><tr><td>Sacccere</td><td>OUT</td><td>Dikarya_Ascomycota</td><td>93.7</td><td>92.9</td><td>0.8</td><td>0.8</td><td>5.5</td></tr><tr><td>Powehirt</td><td>IN</td><td>Zoosporic_Chytridiomycota</td><td>94.1</td><td>93.3</td><td>0.8</td><td>2.7</td><td>3.1</td></tr><tr><td>Spizpunc</td><td>IN</td><td>Zoosporic_Chytridiomycota</td><td>94.5</td><td>93.7</td><td>0.8</td><td>3.1</td><td>2.4</td></tr><tr><td>Amphquee</td><td>IN</td><td>Metazoa_early</td><td>94.9</td><td>90.2</td><td>4.7</td><td>3.1</td><td>2.0</td></tr><tr><td>Aspenidu</td><td>OUT</td><td>Dikarya_Ascomycota</td><td>94.9</td><td>94.1</td><td>0.8</td><td>3.5</td><td>1.6</td></tr><tr><td>Crypneof</td><td>OUT</td><td>Dikarya_Basidiomycota</td><td>95.3</td><td>94.1</td><td>1.2</td><td>3.5</td><td>1.2</td></tr><tr><td>Caeneleg</td><td>IN</td><td>Metazoa_bilateria</td><td>97.3</td><td>96.1</td><td>1.2</td><td>1.2</td><td>1.6</td></tr><tr><td>Schipomb</td><td>OUT</td><td>Dikarya_Ascomycota</td><td>97.3</td><td>95.7</td><td>1.6</td><td>0.4</td><td>2.4</td></tr><tr><td>Batrsala</td><td>IN</td><td>Zoosporic_Chytridiomycota</td><td>97.6</td><td>96.9</td><td>0.8</td><td>0.4</td><td>2.0</td></tr><tr><td>Mycomayd</td><td>OUT</td><td>Dikarya_Basidiomycota</td><td>99.2</td><td>98.8</td><td>0.4</td><td>0.0</td><td>0.8</td></tr><tr><td>Drosmela</td><td>IN</td><td>Metazoa_bilateria</td><td>100.0</td><td>98.8</td><td>1.2</td><td>0.0</td><td>0.0</td></tr><tr><td>Homosapi</td><td>IN</td><td>Metazoa_bilateria</td><td>100.0</td><td>97.6</td><td>2.4</td><td>0.0</td><td>0.0</td></tr><tr><td>Neurcras</td><td>OUT</td><td>Dikarya_Ascomycota</td><td>100.0</td><td>99.6</td><td>0.4</td><td>0.0</td><td>0.0</td></tr></table></div>
+
+<h2>3. Species tree used for the event counts</h2>
+<p>A cartoon of the NCBI taxonomy with group names. It is not a gene-based tree and has no branch lengths.</p>
+<img class="fig" src="cell_cycle_tree.png" alt="Cartoon taxonomy tree of the 32 species">
+
+<h2>4. Cell-division families and branch-wise losses (gain direction)</h2>
+<p>Of 2,958 gain families, 134 are in the main cell-division set (definition in <code>cell_cycle_events.py</code>).
+For each branch, a Fisher test compares the share of cell-division families with a loss on that branch with the share of other families. BH correction runs across the branches.
+Main run (gain cost 3): 7 of 36 branches pass FDR 0.05. The table lists them.</p>
+<div class="scroll"><table class=""><tr><th>Branch</th><th>Tips</th><th>Cell-division families with a loss</th><th>Other families with a loss</th><th>Odds ratio</th><th>FDR (BH)</th></tr><tr><td>Capsowcz</td><td>1</td><td>106 of 134</td><td>1273 of 2824</td><td>4.61</td><td>2.0e-13</td></tr><tr><td>Sphaarct</td><td>1</td><td>111 of 134</td><td>1526 of 2824</td><td>4.11</td><td>1.4e-10</td></tr><tr><td>Powehirt</td><td>1</td><td>27 of 134</td><td>142 of 2824</td><td>4.77</td><td>3.4e-08</td></tr><tr><td>Pirofinn</td><td>1</td><td>1 of 134</td><td>416 of 2824</td><td>0.04</td><td>3.0e-07</td></tr><tr><td>Rhizrose</td><td>1</td><td>4 of 134</td><td>298 of 2824</td><td>0.26</td><td>2.2e-02</td></tr><tr><td>Ecdysozoa</td><td>2</td><td>35 of 134</td><td>452 of 2824</td><td>1.86</td><td>2.3e-02</td></tr><tr><td>Syncmicr</td><td>1</td><td>0 of 134</td><td>112 of 2824</td><td>0.00</td><td>4.7e-02</td></tr></table></div>
+<p class="note">Sensitivity runs: gain cost 1 gives 9 of 40 branches at FDR 0.05.
+With Capsaspora and Sphaeroforma treated as missing data, 4 of 34 branches pass.
+The branch sets differ between runs. See <code>analysis/cell_cycle_events/outputs/</code>.</p>
+
+<h2>5. Co-loss of cell-division families</h2>
+<p>A Curveball permutation test asks if two cell-division families lose together more often than their individual loss counts predict. No pair passes FDR 0.05 in any run.
+With the number of pairs tested, the permutation count limits the smallest possible p-value. These data give no evidence of gene-gene interaction from co-loss.</p>
+<div class="scroll"><table class=""><tr><th>Run</th><th>Informative families</th><th>Pairs sharing a loss</th><th>Permutations</th><th>Smallest possible p</th><th>Pairs at FDR &lt; 0.05</th></tr><tr><td>Main (gain cost 3)</td><td>134</td><td>7,346</td><td>2,000</td><td>5.0e-04</td><td>0</td></tr><tr><td>Sensitivity (gain cost 1)</td><td>130</td><td>4,807</td><td>2,000</td><td>5.0e-04</td><td>0</td></tr><tr><td>Capsaspora and Sphaeroforma treated as missing (gain cost 3)</td><td>113</td><td>2,033</td><td>20,000</td><td>5.0e-05</td><td>0</td></tr></table></div>
+
+<h2>6. Cell-cycle control gene sets</h2>
+<p>32 control gene sets (Pfam-defined, listed in <code>cell_cycle_controls.tsv</code>) were run through the same candidate rules.
+In the gain direction, 9 sets have candidate proteins:</p>
+<div class="scroll"><table class=""><tr><th>Control (Pfam set)</th><th>Gain candidate proteins</th></tr><tr><td>RZZ: ZW10</td><td>3</td></tr><tr><td>RZZ: Zwilch</td><td>5</td></tr><tr><td>RZZ: ROD/KNTC1</td><td>22</td></tr><tr><td>Ndc80 complex: Spc25</td><td>1</td></tr><tr><td>Ska complex: SKA1/SKA2</td><td>1</td></tr><tr><td>Centriole: SAS-6</td><td>18</td></tr><tr><td>Centrosome: Cep192/Cep152/Cep135</td><td>6</td></tr><tr><td>Cyclin N-terminal</td><td>31</td></tr><tr><td>APC/C core: ANAPC1/2/3/4/5/8</td><td>2</td></tr></table></div>
+<p>In the loss direction, 1 set has candidates:</p>
+<div class="scroll"><table class=""><tr><th>Control (Pfam set)</th><th>Loss candidate proteins</th></tr><tr><td>DASH/Dam1: Dad1-4, Dam1, Duo1, Ask1, Spc19, Spc34, Hsk3</td><td>20</td></tr></table></div>
+<img class="fig" src="cell_cycle_controls.png" alt="Presence of control gene sets by taxon group">
+<p class="note">Cells show the fraction of species in a taxon group that have the Pfam domain set. Labels give "k of n" species.</p>
+
+<h2>7. DASH/Dam1 complex</h2>
+<p>The DASH complex is a yeast kinetochore complex. The control set uses the 10 Pfam families below.
+In the loss run, 65 Dikarya proteins carry one of these families. 57 of them are in the presence matrix and 24 pass the Dikarya rule.
+20 of the 24 are loss candidates: they are absent from all 25 IN species. The other 4 have one IN hit (near misses).</p>
+<div class="scroll"><table class=""><tr><th>DASH subunit</th><th>Pfam</th></tr><tr><td>Dad1</td><td>PF08649</td></tr><tr><td>Dad2</td><td>PF08654</td></tr><tr><td>Dad3</td><td>PF08656</td></tr><tr><td>Dad4</td><td>PF08650</td></tr><tr><td>Dam1</td><td>PF08653</td></tr><tr><td>Duo1</td><td>PF08651</td></tr><tr><td>Ask1</td><td>PF08655</td></tr><tr><td>Spc19</td><td>PF08287</td></tr><tr><td>Spc34</td><td>PF08657</td></tr><tr><td>Hsk3</td><td>PF08227</td></tr></table></div>
+<img class="fig" src="cell_cycle_dash.png" alt="DASH complex Pfam presence by clade">
+<p class="note">Species with the same presence profile inside a clade are merged. Exceptions keep their own column.
+The data show that these proteins are absent from the IN species. They do not show if the absence is a loss in the IN lineage or a gain in Dikarya.</p>
+
+<p class="note">Sources: <code>studies/eukaryotes/zoosporic_holozoa_vs_dikarya/analysis/{count_verification,busco_check,cell_cycle_events}</code>.
+Each folder has a PROVENANCE.yaml. Back to <a href="report.html">run report</a>.</p>
+</main>
+</body>
+</html>
