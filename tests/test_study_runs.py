@@ -455,6 +455,10 @@ def test_full_or_untagged_pages_keep_default_link_text(tmp_path, vocabs):
     inject_run_report_links(tmp_path)
     report = (tmp_path / "report.html").read_text()
     for fname, _, title, desc in RUN_EXTRA_PAGES:
+        if not (tmp_path / fname).is_file():
+            # no page in this run (for example cell_cycle.html): no link
+            assert f'href="{fname}"' not in report
+            continue
         assert (f'<a class="card-link" href="{fname}"><span class="card-link-title">{title}</span>'
                 f'<span class="card-link-desc">{desc}</span></a>') in report
 

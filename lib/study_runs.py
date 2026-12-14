@@ -137,6 +137,8 @@ RUN_EXTRA_PAGES = (
      "Pfam, InterPro and GO term enrichment of the novelty candidates against the proteome background."),
     ("enrichment_loss.html", "loss enrichment", "Functional enrichment (loss)",
      "Pfam, InterPro and GO term enrichment of the loss candidates against the proteome background."),
+    ("cell_cycle.html", "cell-cycle analysis", "Cell-cycle gains and losses",
+     "Count verification, BUSCO completeness, cell-division loss tests and the DASH/Dam1 finding."),
 )
 
 
